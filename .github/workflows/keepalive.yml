@@ -13,7 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: gautamkrishnar/keepalive-workflow@v2
-        with:
-          commit_message: "chore: keep workflow active"
-          time_elapsed: 45 
+      - name: Update keepalive timestamp
+        run: |
+          date > .keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .keepalive
+          git commit -m "chore: keep workflow active" || exit 0
+          git push
